@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Cricket</title>
+<style>
+body{
+  margin:0;
+  background:#1b1b1b;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+}
+canvas{
+  background:linear-gradient(#4facfe,#00f2fe);
+  display:block;
+  margin:auto;
+  border:3px solid #fff;
+}
+button{
+  padding:12px 20px;
+  font-size:18px;
+  margin:8px;
+  border:none;
+  border-radius:8px;
+  background:#ffcc00;
+}
+</style>
+</head>
+<body>
+
+<h2>🏏 Color Cricket</h2>
+<canvas id="game" width="320" height="420"></canvas>
+
+<div>
+  <button onclick="hit()">HIT</button>
+</div>
+
+<p>Score: <span id="score">0</span></p>
+
+<script>
+const c = document.getElementById("game");
+const ctx = c.getContext("2d");
+
+let bat = {x:130, y:350, w:60, h:10};
+let ball = {x:160, y:0, r:8, vy:4};
+let score = 0;
+
+function draw(){
+  ctx.clearRect(0,0,320,420);
+
+  // pitch
+  ctx.fillStyle="#2ecc71";
+  ctx.fillRect(0,380,320,40);
+
+  // bat
+  ctx.fillStyle="#e67e22";
+  ctx.fillRect(bat.x,bat.y,bat.w,bat.h);
+
+  // ball
+  ctx.beginPath();
+  ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+  ctx.fillStyle="#ff4757";
+  ctx.fill();
+  ctx.closePath();
+
+  ball.y += ball.vy;
+
+  // reset ball
+  if(ball.y > 420){
+    ball.y = 0;
+    ball.x = Math.random()*260+30;
+  }
+
+  requestAnimationFrame(draw);
+}
+
+function hit(){
+  if(
+    ball.y + ball.r >= bat.y &&
+    ball.x >= bat.x &&
+    ball.x <= bat.x + bat.w
+  ){
+    score++;
+    document.getElementById("score").innerText = score;
+    ball.y = 0;
+    ball.x = Math.random()*260+30;
+  }
+}
+
+draw();
+</script>
+
+</body>
+</html>
